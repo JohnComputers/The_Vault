@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Vault Access // PROMPT VAULT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Inter+Tight:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg-warm: #0f0e0c;
+  --paper: #f5f4ed;
+  --paper-dim: #b8b6ad;
+  --muted: #5a5a5a;
+  --line: rgba(245, 244, 237, 0.12);
+  --acid: #d4ff3a;
+  --display: 'Big Shoulders Display', sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --mono: 'JetBrains Mono', monospace;
+  --body: 'Inter Tight', -apple-system, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 1000;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection { background: var(--acid); color: var(--bg); }
+a { color: inherit; text-decoration: none; }
+
+.statusbar {
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--paper-dim);
+}
+.statusbar .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--acid);
+  display: inline-block;
+  margin-right: 8px;
+  box-shadow: 0 0 8px var(--acid);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+.shell { max-width: 920px; margin: 0 auto; padding: 0 32px; }
+
+.welcome {
+  padding: 80px 0 60px;
+  border-bottom: 1px solid var(--line);
+}
+.welcome .tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--acid);
+  margin-bottom: 24px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.welcome .tag::before {
+  content: ''; width: 32px; height: 1px; background: var(--acid);
+}
+.welcome h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 112px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.welcome h1 .italic {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: lowercase;
+  color: var(--acid);
+}
+.welcome p {
+  font-size: 18px;
+  color: var(--paper-dim);
+  max-width: 640px;
+  line-height: 1.5;
+}
+.welcome p strong { color: var(--paper); font-weight: 500; }
+
+.section { padding: 60px 0; border-bottom: 1px solid var(--line); }
+.section h2 {
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+  display: flex; gap: 12px; align-items: baseline;
+}
+.section h2 .num {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--acid);
+  font-weight: 500;
+}
+
+.file-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.file-card {
+  background: var(--bg);
+  padding: 28px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  transition: background 0.15s ease;
+}
+.file-card:hover { background: var(--bg-warm); }
+.file-info .filename {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--paper-dim);
+  margin-bottom: 8px;
+}
+.file-info .title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+.file-info .desc { font-size: 13px; color: var(--paper-dim); }
+.file-action {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--bg);
+  background: var(--acid);
+  padding: 10px 16px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+.file-action:hover { background: var(--paper); }
+
+@media (max-width: 700px) {
+  .file-list { grid-template-columns: 1fr; }
+}
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--bg-warm);
+}
+.step .num {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--acid);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 60px;
+}
+.step .body strong {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+.step .body p { color: var(--paper-dim); font-size: 14px; }
+
+.support {
+  text-align: center;
+  padding: 60px 24px;
+}
+.support h3 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.support p { color: var(--paper-dim); margin-bottom: 24px; }
+.support a {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--paper);
+  padding: 14px 24px;
+  display: inline-block;
+  transition: all 0.15s ease;
+}
+.support a:hover { background: var(--acid); border-color: var(--acid); color: var(--bg); }
+
+footer {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 30px 24px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div><span class="dot"></span>ACCESS GRANTED // PAYMENT VERIFIED</div>
+  <div>VAULT v4.7</div>
+</div>
+
+<main class="shell">
+
+<section class="welcome">
+  <div class="tag">// FILE TRANSFER COMPLETE</div>
+  <h1>Welcome to<br>the <span class="italic">vault.</span></h1>
+  <p>Your payment cleared. Below are <strong>every file in your tier</strong>. Download them, save them somewhere safe, and start shipping. If anything's broken, email <strong>support@example.com</strong> and we'll fix it within 24 hours.</p>
+</section>
+
+<section class="section">
+  <h2><span class="num">// 01</span><span>Core Files</span></h2>
+  <div class="file-list">
+
+    <div class="file-card">
+      <div class="file-info">
+        <div class="filename">PROMPT_LIBRARY_v4.7.pdf</div>
+        <div class="title">500+ Prompts</div>
+        <div class="desc">Organized by use case. PDF + plain-text versions.</div>
+      </div>
+      <a href="REPLACE_WITH_DOWNLOAD_URL_1" class="file-action">↓ DL</a>
+    </div>
+
+    <div class="file-card">
+      <div class="file-info">
+        <div class="filename">INCOME_PLAYBOOKS.pdf</div>
+        <div class="title">10 Playbooks</div>
+        <div class="desc">Step-by-step income systems.</div>
+      </div>
+      <a href="REPLACE_WITH_DOWNLOAD_URL_2" class="file-action">↓ DL</a>
+    </div>
+
+    <div class="file-card">
+      <div class="file-info">
+        <div class="filename">OUTREACH_TEMPLATES.pdf</div>
+        <div class="title">87 Templates</div>
+        <div class="desc">Cold DMs, emails, follow-ups, objections.</div>
+      </div>
+      <a href="REPLACE_WITH_DOWNLOAD_URL_3" class="file-action">↓ DL</a>
+    </div>
+
+    <div class="file-card">
+      <div class="file-info">
+        <div class="filename">SALES_PAGE_FRAMES.pdf</div>
+        <div class="title">12 Frames</div>
+        <div class="desc">Battle-tested page structures + prompt sequences.</div>
+      </div>
+      <a href="REPLACE_WITH_DOWNLOAD_URL_4" class="file-action">↓ DL</a>
+    </div>
+
+    <div class="file-card">
+      <div class="file-info">
+        <div class="filename">CONTENT_SYSTEM.pdf</div>
+        <div class="title">Content Engine</div>
+        <div class="desc">Repurposing chains. Generate 30 posts from one idea.</div>
+      </div>
+      <a href="REPLACE_WITH_DOWNLOAD_URL_5" class="file-action">↓ DL</a>
+    </div>
+
+    <div class="file-card">
+      <div class="file-info">
+        <div class="filename">FREE_TIER_STACK.pdf</div>
+        <div class="title">Free-Tier Stack</div>
+        <div class="desc">Living doc. Tools, configs, the whole stack.</div>
+      </div>
+      <a href="REPLACE_WITH_DOWNLOAD_URL_6" class="file-action">↓ DL</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <h2><span class="num">// 02</span><span>Where to Start</span></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <div class="body">
+        <strong>Save Everything</strong>
+        <p>Download all files now. Drop them into a Vault folder on your machine + cloud backup. This page may not be reachable forever.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div class="body">
+        <strong>Read the Free-Tier Stack first</strong>
+        <p>It's the smallest doc and it tells you which AI to use for what. Set up your tools before opening the prompt library.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div class="body">
+        <strong>Pick ONE Playbook</strong>
+        <p>Don't try to do all ten. Pick the one that matches a skill or interest you already have. Run it for 7 days before evaluating.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <div class="body">
+        <strong>Ship Something Within 48 Hours</strong>
+        <p>The playbook will tell you what. The fastest operators send their first cold pitch or post within 24 hours of downloading.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="support">
+  <h3>Stuck on something?</h3>
+  <p>I read every email. Reply to your Square receipt or use the link below.</p>
+  <a href="mailto:support@example.com?subject=Vault%20Support">support@example.com</a>
+</section>
+
+</main>
+
+<footer>© PROMPT VAULT // KEEP THIS PAGE BOOKMARKED</footer>
+
+</body>
+</html>

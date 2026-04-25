@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PROMPT VAULT // The AI Operator's Arsenal</title>
+<meta name="description" content="500+ engineered prompts, 10 side-hustle playbooks, and the complete AI income operator kit. Used by operators in 47 countries." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="PROMPT VAULT // The AI Operator's Arsenal" />
+<meta property="og:description" content="The complete AI income system. 500+ prompts. 10 playbooks. Built for operators." />
+<meta property="og:type" content="website" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Inter+Tight:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg-warm: #0f0e0c;
+  --paper: #f5f4ed;
+  --paper-dim: #b8b6ad;
+  --muted: #5a5a5a;
+  --line: rgba(245, 244, 237, 0.12);
+  --acid: #d4ff3a;
+  --acid-dim: #8fa825;
+  --blood: #ff3838;
+  --warn: #ffb84d;
+  --display: 'Big Shoulders Display', 'Arial Black', sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+  --body: 'Inter Tight', -apple-system, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scanlines */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.015) 0px,
+    rgba(255,255,255,0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+::selection { background: var(--acid); color: var(--bg); }
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* ============ TOP STATUS BAR ============ */
+.statusbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--paper-dim);
+}
+
+.statusbar .left { display: flex; gap: 24px; align-items: center; }
+.statusbar .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--acid);
+  display: inline-block;
+  margin-right: 8px;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 8px var(--acid);
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.statusbar .right { display: flex; gap: 16px; }
+.statusbar .hide-mobile { display: inline; }
+
+@media (max-width: 700px) {
+  .statusbar { font-size: 10px; padding: 8px 16px; }
+  .statusbar .left { gap: 12px; }
+  .statusbar .hide-mobile { display: none; }
+}
+
+/* ============ MAIN ============ */
+.shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+@media (max-width: 700px) { .shell { padding: 0 20px; } }
+
+/* ============ HERO ============ */
+.hero {
+  padding: 80px 0 60px;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: end;
+}
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--acid);
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.1s forwards;
+}
+.hero-tag::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--acid);
+  display: inline-block;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(56px, 11vw, 168px);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+.hero h1 .italic {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: lowercase;
+  letter-spacing: -0.01em;
+  color: var(--acid);
+  display: inline-block;
+  transform: translateY(-0.02em);
+}
+
+.hero-sub {
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.4;
+  color: var(--paper-dim);
+  max-width: 520px;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+.hero-sub strong { color: var(--paper); font-weight: 500; }
+
+.hero-cta-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+}
+
+.btn {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 18px 32px;
+  border: 1px solid var(--paper);
+  background: var(--paper);
+  color: var(--bg);
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.btn:hover { background: var(--acid); border-color: var(--acid); }
+.btn .arrow { transition: transform 0.15s ease; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--paper);
+  border-color: var(--line);
+}
+.btn-ghost:hover { background: transparent; border-color: var(--paper); color: var(--paper); }
+
+/* Hero right - the "stack" visual */
+.hero-stack {
+  position: relative;
+  height: 540px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.6s forwards;
+}
+
+.stack-card {
+  position: absolute;
+  border: 1px solid var(--line);
+  background: var(--bg-warm);
+  padding: 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--paper-dim);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.stack-card .label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--acid);
+  font-size: 10px;
+}
+
+.stack-card .qty {
+  font-family: var(--display);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--paper);
+  font-weight: 700;
+  margin: 4px 0 4px;
+  letter-spacing: -0.02em;
+}
+
+.card-1 {
+  top: 0; left: 20px;
+  width: 240px;
+  transform: rotate(-2deg);
+}
+.card-2 {
+  top: 145px; right: 0;
+  width: 220px;
+  transform: rotate(2.5deg);
+  z-index: 2;
+}
+.card-3 {
+  top: 280px; left: 60px;
+  width: 230px;
+  transform: rotate(-1.5deg);
+  z-index: 3;
+}
+.card-4 {
+  top: 405px; right: 20px;
+  width: 200px;
+  transform: rotate(2deg);
+  background: var(--acid);
+  color: var(--bg);
+  border-color: var(--acid);
+  z-index: 4;
+}
+.card-4 .qty { color: var(--bg); }
+.card-4 .label { color: var(--bg); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-stack { height: 380px; max-width: 480px; }
+  .hero { padding: 48px 0 40px; }
+}
+
+/* ============ MARQUEE ============ */
+.marquee-strip {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  overflow: hidden;
+  padding: 18px 0;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 60px;
+  animation: scroll 40s linear infinite;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+.marquee-track span { display: inline-flex; align-items: center; gap: 60px; }
+.marquee-track .star { color: var(--acid); }
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ============ SECTION HEADERS ============ */
+.section {
+  padding: 100px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--acid);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: '◢';
+  color: var(--acid);
+}
+
+.section-title {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(40px, 6vw, 88px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.section-title .italic {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: lowercase;
+  color: var(--acid);
+}
+
+@media (max-width: 700px) {
+  .section { padding: 64px 0; }
+}
+
+/* ============ PROBLEM ============ */
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.problem-text {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.35;
+  color: var(--paper);
+  font-weight: 400;
+}
+.problem-text .strike { text-decoration: line-through; color: var(--muted); }
+.problem-text .acid { color: var(--acid); font-style: italic; }
+
+.problem-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.problem-stat {
+  border-left: 2px solid var(--acid);
+  padding-left: 20px;
+}
+.problem-stat .num {
+  font-family: var(--display);
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: 1;
+  font-weight: 900;
+  color: var(--paper);
+  letter-spacing: -0.02em;
+}
+.problem-stat .desc {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .problem-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+/* ============ INSIDE THE VAULT ============ */
+.inside-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 24px;
+}
+
+.inside-item {
+  background: var(--bg);
+  padding: 36px 28px;
+  position: relative;
+  transition: background 0.2s ease;
+}
+.inside-item:hover { background: var(--bg-warm); }
+.inside-item:hover .inside-num { color: var(--acid); }
+
+.inside-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+  transition: color 0.2s ease;
+}
+.inside-title {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.inside-desc {
+  color: var(--paper-dim);
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+.inside-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--acid);
+}
+
+@media (max-width: 900px) {
+  .inside-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .inside-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ PRICING ============ */
+.pricing-intro {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 60px;
+}
+.pricing-intro p {
+  color: var(--paper-dim);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.tier {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 40px 32px 36px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+.tier:hover { border-color: var(--paper-dim); }
+
+.tier-name {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  margin-bottom: 8px;
+}
+
+.tier-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.tier-price {
+  font-family: var(--display);
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.tier-price-cents {
+  font-family: var(--display);
+  font-size: 24px;
+  color: var(--paper-dim);
+  font-weight: 500;
+}
+.tier-strike {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin-bottom: 24px;
+}
+.tier-tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--paper-dim);
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 28px;
+}
+
+.tier ul {
+  list-style: none;
+  margin-bottom: 32px;
+  flex: 1;
+}
+.tier li {
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--paper);
+}
+.tier li::before {
+  content: '+';
+  color: var(--acid);
+  font-family: var(--mono);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.tier li.dim { color: var(--muted); }
+.tier li.dim::before { content: '−'; color: var(--muted); }
+
+.tier-cta {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 18px 24px;
+  border: 1px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tier-cta:hover { background: var(--paper); color: var(--bg); }
+
+.tier.featured {
+  background: linear-gradient(180deg, rgba(212,255,58,0.04) 0%, transparent 100%);
+  border-color: var(--acid);
+  transform: translateY(-12px);
+  position: relative;
+  padding-top: 60px;
+}
+.tier.featured:hover { border-color: var(--acid); }
+.tier.featured .badge {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  background: var(--acid);
+  color: var(--bg);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 8px;
+}
+.tier.featured .tier-cta {
+  background: var(--acid);
+  color: var(--bg);
+  border-color: var(--acid);
+}
+.tier.featured .tier-cta:hover { background: var(--paper); border-color: var(--paper); color: var(--bg); }
+
+@media (max-width: 900px) {
+  .tiers { grid-template-columns: 1fr; gap: 16px; }
+  .tier.featured { transform: none; }
+}
+
+.guarantee {
+  margin-top: 60px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+.guarantee-mark {
+  width: 40px; height: 40px;
+  border: 1px solid var(--acid);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--acid);
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 18px;
+}
+
+/* ============ TESTIMONIALS ============ */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.testimonial {
+  border: 1px solid var(--line);
+  padding: 32px 28px;
+  position: relative;
+  background: var(--bg);
+}
+.testimonial::before {
+  content: '"';
+  position: absolute;
+  top: 8px; left: 16px;
+  font-family: var(--serif);
+  font-size: 80px;
+  color: var(--acid);
+  line-height: 1;
+}
+.testimonial-quote {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.45;
+  margin-top: 32px;
+  margin-bottom: 24px;
+  color: var(--paper);
+}
+.testimonial-attr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.testimonial-attr .stars { color: var(--acid); letter-spacing: 0.2em; }
+
+@media (max-width: 900px) {
+  .testimonials-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ FAQ ============ */
+.faq-list { max-width: 880px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q {
+  width: 100%;
+  text-align: left;
+  padding: 28px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--display);
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  transition: color 0.15s ease;
+}
+.faq-q:hover { color: var(--acid); }
+.faq-q .toggle {
+  font-family: var(--mono);
+  font-size: 24px;
+  color: var(--acid);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.faq-item[data-open="true"] .toggle { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  color: var(--paper-dim);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.faq-item[data-open="true"] .faq-a {
+  max-height: 600px;
+  padding-bottom: 28px;
+}
+
+/* ============ FINAL CTA ============ */
+.final {
+  background: var(--paper);
+  color: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.final .section-label { color: var(--bg); }
+.final .section-label::before { color: var(--bg); }
+.final-block { text-align: center; position: relative; z-index: 2; }
+.final h2 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(48px, 9vw, 144px);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.final h2 .italic {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: lowercase;
+  color: var(--acid-dim);
+}
+.final p {
+  font-size: clamp(17px, 1.6vw, 22px);
+  color: rgba(10,10,10,0.65);
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+.final .btn {
+  background: var(--bg);
+  color: var(--paper);
+  border-color: var(--bg);
+  padding: 22px 40px;
+  font-size: 14px;
+}
+.final .btn:hover { background: var(--acid); color: var(--bg); border-color: var(--acid); }
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--bg);
+  padding: 40px 32px 30px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+}
+footer a:hover { color: var(--acid); }
+
+</style>
+</head>
+<body>
+
+<!-- ============ STATUS BAR ============ -->
+<div class="statusbar">
+  <div class="left">
+    <span><span class="dot"></span>SYS // ONLINE</span>
+    <span class="hide-mobile">VAULT v4.7</span>
+    <span class="hide-mobile" id="vault-time">--:--:-- UTC</span>
+  </div>
+  <div class="right">
+    <span class="hide-mobile">UNITS REMAINING / 47</span>
+    <span>STATUS: <span style="color: var(--acid);">SHIPPING</span></span>
+  </div>
+</div>
+
+<main class="shell">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">FILE //  PROMPT_VAULT.PKG  //  SIZE: 847MB</div>
+      <h1>The AI<br>operator's<br><span class="italic">arsenal.</span></h1>
+      <p class="hero-sub">
+        500+ engineered prompts. 10 income playbooks. The complete toolkit for the people actually <strong>using AI to make money</strong> — not the ones tweeting about it.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#pricing" class="btn">
+          <span>Get the Vault</span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="#inside" class="btn btn-ghost">
+          <span>What's Inside</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-stack">
+      <div class="stack-card card-1">
+        <div class="label"><span>// FILE 01</span><span>PDF</span></div>
+        <div class="qty">500+</div>
+        <div>Engineered prompts<br>across 12 categories</div>
+      </div>
+      <div class="stack-card card-2">
+        <div class="label"><span>// FILE 02</span><span>PDF</span></div>
+        <div class="qty">10</div>
+        <div>Side-hustle playbooks<br>step-by-step systems</div>
+      </div>
+      <div class="stack-card card-3">
+        <div class="label"><span>// FILE 03</span><span>NOTION</span></div>
+        <div class="qty">87</div>
+        <div>Templates: emails,<br>posts, sales pages</div>
+      </div>
+      <div class="stack-card card-4">
+        <div class="label"><span>// BONUS</span><span>STACK</span></div>
+        <div class="qty">$0</div>
+        <div>Free-tier AI tool<br>stack guide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>
+      <span class="star">◆</span> CONTENT CREATORS
+      <span class="star">◆</span> SOLO FOUNDERS
+      <span class="star">◆</span> FREELANCERS
+      <span class="star">◆</span> COPYWRITERS
+      <span class="star">◆</span> AGENCY OPS
+      <span class="star">◆</span> COACHES
+      <span class="star">◆</span> CONSULTANTS
+      <span class="star">◆</span> RESELLERS
+      <span class="star">◆</span> INDIE HACKERS
+      <span class="star">◆</span> 47 COUNTRIES
+    </span>
+    <span aria-hidden="true">
+      <span class="star">◆</span> CONTENT CREATORS
+      <span class="star">◆</span> SOLO FOUNDERS
+      <span class="star">◆</span> FREELANCERS
+      <span class="star">◆</span> COPYWRITERS
+      <span class="star">◆</span> AGENCY OPS
+      <span class="star">◆</span> COACHES
+      <span class="star">◆</span> CONSULTANTS
+      <span class="star">◆</span> RESELLERS
+      <span class="star">◆</span> INDIE HACKERS
+      <span class="star">◆</span> 47 COUNTRIES
+    </span>
+  </div>
+</div>
+
+<!-- ============ THE PROBLEM ============ -->
+<section class="section">
+  <div class="shell">
+    <div class="section-label">001 / THE PROBLEM</div>
+    <h2 class="section-title">Most people use AI<br>like a <span class="italic">toy.</span></h2>
+    <div class="problem-grid">
+      <div class="problem-text flow">
+        <p>You've seen the screenshots. Someone made $10K from a "ChatGPT prompt." You tried. You got generic slop.</p>
+        <p>The gap isn't <span class="strike">talent</span>. It's not <span class="strike">luck</span>. It's not <span class="strike">followers</span>.</p>
+        <p>It's that <span class="acid">they had the right prompts, the right offers, and the right systems</span> — and you don't.</p>
+        <p>This vault is what they had.</p>
+      </div>
+      <div class="problem-stats">
+        <div class="problem-stat">
+          <div class="num">$0.00</div>
+          <div class="desc">Cost to run on free AI tiers</div>
+        </div>
+        <div class="problem-stat">
+          <div class="num">12</div>
+          <div class="desc">Income categories covered</div>
+        </div>
+        <div class="problem-stat">
+          <div class="num">&lt; 1hr</div>
+          <div class="desc">From download to first deliverable</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSIDE ============ -->
+<section class="section" id="inside">
+  <div class="shell">
+    <div class="section-label">002 / WHAT'S IN THE BOX</div>
+    <h2 class="section-title">Inside the<br><span class="italic">vault.</span></h2>
+    <p style="color: var(--paper-dim); max-width: 600px; margin-bottom: 40px; font-size: 18px;">
+      Every file is engineered for one thing: turning AI access into actual income. Built for Claude, ChatGPT, Gemini, and any model that takes text input.
+    </p>
+
+    <div class="inside-grid">
+      <div class="inside-item">
+        <div class="inside-num">// 01</div>
+        <h3 class="inside-title">Core Prompt Library</h3>
+        <p class="inside-desc">500+ prompts organized by use case: copywriting, sales, content, analysis, research, code, design briefs, customer support.</p>
+        <div class="inside-meta">PDF + COPY-PASTE TXT</div>
+      </div>
+      <div class="inside-item">
+        <div class="inside-num">// 02</div>
+        <h3 class="inside-title">Income Playbooks</h3>
+        <p class="inside-desc">10 step-by-step systems: ghostwriting, content packages, lead-gen-as-a-service, SEO content, AI chatbots for SMBs, and more.</p>
+        <div class="inside-meta">PDF + CHECKLISTS</div>
+      </div>
+      <div class="inside-item">
+        <div class="inside-num">// 03</div>
+        <h3 class="inside-title">Outreach Templates</h3>
+        <p class="inside-desc">Cold DMs, cold emails, follow-ups, objection handlers. The exact scripts that book calls — not the generic "Hey [name]" garbage.</p>
+        <div class="inside-meta">87 TEMPLATES</div>
+      </div>
+      <div class="inside-item">
+        <div class="inside-num">// 04</div>
+        <h3 class="inside-title">Sales Page Frames</h3>
+        <p class="inside-desc">Battle-tested page structures (PAS, AIDA, "Story-Stack-Sell") with prompt sequences that fill them with your offer in 20 minutes.</p>
+        <div class="inside-meta">12 FRAMES + PROMPTS</div>
+      </div>
+      <div class="inside-item">
+        <div class="inside-num">// 05</div>
+        <h3 class="inside-title">Content System</h3>
+        <p class="inside-desc">A repeatable Twitter/LinkedIn/IG content engine: hooks, formats, repurposing chains. Generate 30 posts from one idea.</p>
+        <div class="inside-meta">PROMPT CHAINS</div>
+      </div>
+      <div class="inside-item">
+        <div class="inside-num">// 06</div>
+        <h3 class="inside-title">Free-Tier Stack</h3>
+        <p class="inside-desc">The exact AI tools to use, which free tiers stack, and how to never pay a monthly subscription. Saves $200+/month.</p>
+        <div class="inside-meta">LIVING DOC</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="pricing">
+  <div class="shell">
+    <div class="pricing-intro">
+      <div class="section-label" style="justify-content: center;">003 / ACQUIRE</div>
+      <h2 class="section-title">Pick your<br><span class="italic">tier.</span></h2>
+      <p>One-time payment. Lifetime access. No subscription, no upsells, no nonsense.</p>
+    </div>
+
+    <div class="tiers">
+
+      <!-- TIER 1: STARTER -->
+      <div class="tier">
+        <div class="tier-name">// Starter</div>
+        <div class="tier-price-row">
+          <span class="tier-price">$17</span>
+        </div>
+        <div class="tier-strike">was $39</div>
+        <p class="tier-tagline">"Get the prompts. Stop guessing."</p>
+        <ul>
+          <li>500+ engineered prompts</li>
+          <li>12 use-case categories</li>
+          <li>PDF + plain-text formats</li>
+          <li>Lifetime access</li>
+          <li class="dim">Income playbooks</li>
+          <li class="dim">Sales page frames</li>
+          <li class="dim">Outreach templates</li>
+          <li class="dim">Free-tier stack guide</li>
+        </ul>
+        <button class="tier-cta" data-link="REPLACE_WITH_STARTER_SQUARE_LINK">
+          <span>Get Starter</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- TIER 2: OPERATOR -->
+      <div class="tier featured">
+        <div class="badge">Most Picked / 70% of Operators</div>
+        <div class="tier-name">// Operator</div>
+        <div class="tier-price-row">
+          <span class="tier-price">$47</span>
+        </div>
+        <div class="tier-strike">was $129</div>
+        <p class="tier-tagline">"Everything you need to start charging tomorrow."</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>10 income playbooks (step-by-step)</li>
+          <li>87 outreach templates</li>
+          <li>Free-tier stack guide</li>
+          <li>Content system + prompt chains</li>
+          <li>Lifetime updates</li>
+          <li class="dim">Sales page frames</li>
+          <li class="dim">Done-for-you offers</li>
+        </ul>
+        <button class="tier-cta" data-link="REPLACE_WITH_OPERATOR_SQUARE_LINK">
+          <span>Get Operator</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- TIER 3: EMPIRE -->
+      <div class="tier">
+        <div class="tier-name">// Empire</div>
+        <div class="tier-price-row">
+          <span class="tier-price">$97</span>
+        </div>
+        <div class="tier-strike">was $279</div>
+        <p class="tier-tagline">"For people building a business, not a side hustle."</p>
+        <ul>
+          <li>Everything in Operator</li>
+          <li>12 sales page frames</li>
+          <li>Done-for-you service offers</li>
+          <li>50 cold email sequences</li>
+          <li>Pricing &amp; proposal templates</li>
+          <li>Client onboarding system</li>
+          <li>Private update channel</li>
+          <li>Lifetime access + updates</li>
+        </ul>
+        <button class="tier-cta" data-link="REPLACE_WITH_EMPIRE_SQUARE_LINK">
+          <span>Get Empire</span>
+          <span>→</span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="guarantee">
+      <div class="guarantee-mark">7</div>
+      <span>7-Day No-Questions Refund &nbsp;//&nbsp; Instant Digital Delivery &nbsp;//&nbsp; Secure Checkout via Square</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section">
+  <div class="shell">
+    <div class="section-label">004 / FIELD REPORTS</div>
+    <h2 class="section-title">Operators<br><span class="italic">in the field.</span></h2>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <p class="testimonial-quote">Made back the cost of Operator in 48 hours. Booked two ghostwriting clients off the cold-email scripts alone.</p>
+        <div class="testimonial-attr">
+          <span>M.K. // CONTENT WRITER</span>
+          <span class="stars">★★★★★</span>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-quote">I've bought a dozen prompt packs. This is the only one organized like a real toolkit instead of a Google Doc dump.</p>
+        <div class="testimonial-attr">
+          <span>J.R. // FREELANCE OPS</span>
+          <span class="stars">★★★★★</span>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-quote">The free-tier stack alone saves me $180/month. Everything else was a bonus.</p>
+        <div class="testimonial-attr">
+          <span>A.D. // INDIE FOUNDER</span>
+          <span class="stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section">
+  <div class="shell">
+    <div class="section-label">005 / FAQ</div>
+    <h2 class="section-title">The<br><span class="italic">questions.</span></h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Will this work with Claude / ChatGPT / Gemini?<span class="toggle">+</span></button>
+        <div class="faq-a"><p>Yes. Every prompt is model-agnostic. Drop them into Claude, ChatGPT, Gemini, Grok, Mistral, or any local model running on Ollama. Where a specific model performs noticeably better, we note it.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need a paid AI subscription?<span class="toggle">+</span></button>
+        <div class="faq-a"><p>No. The Free-Tier Stack guide shows you exactly which free tiers to use and how to combine them. Most operators run the entire system on $0/month for the first six months.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How is the vault delivered?<span class="toggle">+</span></button>
+        <div class="faq-a"><p>Instantly. After checkout, you're redirected to a private download page with every PDF, template, and resource. No email signup required, no waiting, no hoops.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What if it's not for me?<span class="toggle">+</span></button>
+        <div class="faq-a"><p>7-day refund. Email us, get refunded, no questions. We'd rather lose a sale than have a buyer who feels stuck.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I resell this?<span class="toggle">+</span></button>
+        <div class="faq-a"><p>You get a single-user license. You can use everything inside the vault to build your own products and services and sell those. You cannot redistribute the vault files themselves.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Are you going to spam me?<span class="toggle">+</span></button>
+        <div class="faq-a"><p>You don't even need to give us your email. Square handles the receipt. We don't run an email list. The only updates you'll see are inside the private channel for Empire-tier buyers.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="section final">
+  <div class="shell">
+    <div class="final-block">
+      <div class="section-label" style="justify-content: center;">006 / DEPLOY</div>
+      <h2>Stop reading.<br><span class="italic">start shipping.</span></h2>
+      <p>Every day you wait is a day you're using AI like everyone else. Every day you wait is a day someone else is making the money you could be making. The tools are free. The vault is one click.</p>
+      <a href="#pricing" class="btn">
+        <span>Get the Vault</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© PROMPT VAULT // ALL RIGHTS RESERVED</div>
+  <div>
+    <a href="mailto:support@example.com">SUPPORT</a> &nbsp;//&nbsp;
+    <a href="#">TERMS</a> &nbsp;//&nbsp;
+    <a href="#">REFUND POLICY</a>
+  </div>
+</footer>
+
+<script>
+// Live UTC clock
+function updateTime() {
+  const now = new Date();
+  const h = String(now.getUTCHours()).padStart(2, '0');
+  const m = String(now.getUTCMinutes()).padStart(2, '0');
+  const s = String(now.getUTCSeconds()).padStart(2, '0');
+  const el = document.getElementById('vault-time');
+  if (el) el.textContent = `${h}:${m}:${s} UTC`;
+}
+updateTime();
+setInterval(updateTime, 1000);
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.dataset.open === 'true';
+    document.querySelectorAll('.faq-item').forEach(i => i.dataset.open = 'false');
+    if (!isOpen) item.dataset.open = 'true';
+  });
+});
+
+// Square payment links
+document.querySelectorAll('.tier-cta').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const link = btn.dataset.link;
+    if (link && !link.startsWith('REPLACE_')) {
+      window.location.href = link;
+    } else {
+      alert('// SETUP REQUIRED\n\nReplace the data-link attribute on this button with your Square payment URL.\n\nIn index.html, find: ' + link);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
